@@ -1,0 +1,6 @@
+{
+  "name": "Swaadam",
+  "description": "A daily household kitchen assistant for Indian homes helping families decide what to cook today, coming soon on Android and iOS in Gujarati and English.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

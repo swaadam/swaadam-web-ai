@@ -1,0 +1,2171 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Swaadam — Coming Soon</title>
+    <meta
+      name="description"
+      content="Swaadam — A quiet daily kitchen assistant for Indian homes. Coming soon on Android & iOS in Gujarati and English. Early beta free to start."
+    />
+    <meta property="og:title" content="Swaadam — Coming Soon" />
+    <meta
+      property="og:description"
+      content="A quiet daily kitchen assistant for Indian homes. Early beta coming soon on Android & iOS in Gujarati and English."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://swaadam.app" />
+    <meta name="twitter:card" content="summary" />
+    <meta name="theme-color" content="#F4F0E8" />
+    <link rel="canonical" href="https://swaadam.app" />
+    <link
+      rel="icon"
+      type="image/svg+xml"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='140 139 744 744'%3E%3Crect x='140' y='139' width='744' height='744' rx='160' fill='%23F4F0E8'/%3E%3Cg%3E%3Cpath fill='none' stroke='%23C2592B' stroke-width='34' stroke-linecap='round' d='M 364 470 C 304 452, 286 398, 306 346 C 320 310, 346 286, 332 252'/%3E%3Cg transform='translate(544, 434) rotate(15)'%3E%3Cpath fill='%232F6B4F' d='M -188 0 L 188 0 C 198 0, 204 -7, 204 -15 C 204 -24, 196 -30, 184 -30 L -184 -30 C -196 -30, -204 -24, -204 -15 C -204 -7, -198 0, -188 0 Z M -182 -26 C -160 -86, -88 -110, 0 -110 C 88 -110, 160 -86, 182 -26 Z M -36 -104 C -36 -134, -20 -150, 0 -150 C 20 -150, 36 -134, 36 -104 Z'/%3E%3C/g%3E%3Cpath fill='none' stroke='%23C2592B' stroke-width='34' stroke-linecap='round' d='M 286 562 C 196 540, 196 642, 306 644'/%3E%3Cpath fill='none' stroke='%23C2592B' stroke-width='34' stroke-linecap='round' d='M 738 562 C 828 540, 828 642, 718 644'/%3E%3Cpath fill='%23C2592B' d='M 284 526 L 740 526 C 749 526, 754 532, 754 542 C 754 554, 746 560, 740 570 C 728 686, 656 772, 568 782 C 530 786, 494 786, 456 782 C 368 772, 296 686, 284 570 C 278 560, 270 554, 270 542 C 270 532, 275 526, 284 526 Z'/%3E%3C/g%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Instrument+Serif:ital@0;1&family=Lora:ital,wght@0,400;0,500;0,600;1,400&family=Noto+Sans+Gujarati:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      :root {
+        --bg: #f4f0e8;
+        --bg-elevated: #ece6db;
+        --ink: #121110;
+        --ink-muted: #59534c;
+        --ink-subtle: #6e675f;
+        --line: #d6cfc2;
+        --line-soft: #e3ddd1;
+        --dark-bg: #141311;
+        --dark-surface: #1d1b18;
+        --dark-ink: #f4f0e8;
+        --dark-muted: #b3aba0;
+        --dark-subtle: #8e867c;
+        --dark-line: #2d2a25;
+        --accent: #b84d20;
+        --accent-bright: #d96b38;
+        --mx: 50%;
+        --my: 45%;
+        --font-display: "Instrument Serif", "Lora", "Noto Sans Gujarati", "Shruti", Georgia, serif;
+        --font-serif-sm: "Lora", "Noto Sans Gujarati", "Shruti", Georgia, serif;
+        --font-body: "Plus Jakarta Sans", "Noto Sans Gujarati", "Shruti", "Gujarati Sangam MN", "Kohinoor Gujarati", system-ui, -apple-system, sans-serif;
+        --font-gu: "Noto Sans Gujarati", "Shruti", "Gujarati Sangam MN", "Kohinoor Gujarati", system-ui, sans-serif;
+        --max-w: 1140px;
+        --ease: cubic-bezier(0.16, 1, 0.3, 1);
+      }
+
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+      }
+
+      html {
+        scroll-behavior: smooth;
+        -webkit-text-size-adjust: 100%;
+      }
+
+      body {
+        margin: 0;
+        background-color: var(--bg);
+        color: var(--ink);
+        font-family: var(--font-body);
+        font-size: 16px;
+        line-height: 1.6;
+        overflow-x: hidden;
+        -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
+      }
+
+      /* Subtle cotton-paper grain overlay */
+      body::after {
+        content: "";
+        position: fixed;
+        inset: 0;
+        pointer-events: none;
+        z-index: 60;
+        opacity: 0.032;
+        background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.88' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+        background-size: 180px 180px;
+      }
+
+      html[lang="gu"] body {
+        font-family: var(--font-gu);
+        line-height: 1.75;
+      }
+
+      a {
+        color: inherit;
+      }
+
+      button {
+        font: inherit;
+        color: inherit;
+      }
+
+      svg {
+        display: block;
+      }
+
+      :focus-visible {
+        outline: 2px solid var(--accent);
+        outline-offset: 3px;
+        border-radius: 6px;
+      }
+
+      .dark-band :focus-visible {
+        outline-color: var(--accent-bright);
+      }
+
+      .skip-link {
+        position: absolute;
+        top: -100px;
+        left: 16px;
+        z-index: 100;
+        padding: 10px 16px;
+        background: var(--ink);
+        color: var(--bg);
+        border-radius: 8px;
+        text-decoration: none;
+        font-weight: 600;
+      }
+
+      .skip-link:focus {
+        top: 12px;
+      }
+
+      .container {
+        width: 100%;
+        max-width: var(--max-w);
+        margin: 0 auto;
+        padding-inline: 24px;
+      }
+
+      /* Safe language transitions */
+      [data-i18n],
+      .lang-only-en,
+      .lang-only-gu {
+        transition: opacity 200ms var(--ease);
+      }
+
+      html[lang="en"] .lang-only-gu,
+      html[lang="gu"] .lang-only-en {
+        display: none;
+      }
+
+      body.is-switching [data-i18n],
+      body.is-switching .lang-only-en,
+      body.is-switching .lang-only-gu {
+        opacity: 0.2;
+      }
+
+      /* Scroll reveal */
+      .reveal {
+        opacity: 0;
+        transform: translateY(20px);
+        transition: opacity 680ms var(--ease), transform 680ms var(--ease);
+      }
+
+      .reveal.is-visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+
+      .reveal-delay-1 {
+        transition-delay: 80ms;
+      }
+
+      .reveal-delay-2 {
+        transition-delay: 160ms;
+      }
+
+      /* Top Bar + hairline scroll progress indicator */
+      .site-header {
+        position: sticky;
+        top: 0;
+        z-index: 40;
+        background: rgba(244, 240, 232, 0.97);
+        backdrop-filter: blur(12px);
+        -webkit-backdrop-filter: blur(12px);
+        border-bottom: 1px solid rgba(214, 207, 194, 0.78);
+      }
+
+      .scroll-progress {
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: -1px;
+        height: 2px;
+        background: var(--accent);
+        transform-origin: left center;
+        transform: scaleX(0);
+        pointer-events: none;
+      }
+
+      .header-inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        min-height: 64px;
+      }
+
+      .brand {
+        display: inline-flex;
+        align-items: center;
+        gap: 9px;
+        text-decoration: none;
+        font-family: var(--font-serif-sm);
+        font-weight: 600;
+        font-size: 1.24rem;
+        letter-spacing: -0.02em;
+        white-space: nowrap;
+        flex-shrink: 0;
+      }
+
+      .brand-mark {
+        width: 34px;
+        height: 34px;
+        flex-shrink: 0;
+        display: block;
+      }
+
+      .lang-toggle {
+        display: inline-flex;
+        align-items: center;
+        border: 1px solid var(--line);
+        border-radius: 999px;
+        padding: 3px;
+        background: rgba(255, 255, 255, 0.42);
+        flex-shrink: 0;
+      }
+
+      .lang-btn {
+        border: 0;
+        background: transparent;
+        color: var(--ink-muted);
+        padding: 6px 14px;
+        min-height: 34px;
+        border-radius: 999px;
+        font-size: 0.84rem;
+        font-weight: 500;
+        line-height: 1.2;
+        cursor: pointer;
+        white-space: nowrap;
+        transition: background-color 200ms var(--ease), color 200ms var(--ease);
+      }
+
+      .lang-btn[lang="gu"] {
+        font-family: var(--font-gu);
+      }
+
+      .lang-btn:hover {
+        color: var(--ink);
+      }
+
+      .lang-btn[aria-pressed="true"] {
+        background: var(--ink);
+        color: var(--bg);
+      }
+
+      /* Dramatic Centered Hero Poster */
+      .hero {
+        position: relative;
+        min-height: calc(100svh - 68px);
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        padding-block: 56px 72px;
+        text-align: center;
+        overflow: hidden;
+      }
+
+      /* Subtle interactive warm candlelight glow */
+      .hero-glow {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        z-index: 0;
+        background: radial-gradient(
+          520px circle at var(--mx) var(--my),
+          rgba(184, 77, 32, 0.085),
+          rgba(184, 77, 32, 0.025) 42%,
+          transparent 72%
+        );
+      }
+
+      /* Mathematically exact concentric background rings */
+      .hero-rings {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        z-index: 0;
+        overflow: hidden;
+        transform: translate3d(0, var(--rings-y, 0px), 0);
+        will-change: transform;
+      }
+
+      .hero-ring {
+        position: absolute;
+        left: 50%;
+        top: 50%;
+        aspect-ratio: 1 / 1;
+        border-radius: 50%;
+        transform: translate(-50%, -50%);
+        box-sizing: border-box;
+      }
+
+      .hero-ring-1 {
+        width: clamp(320px, 40vw, 490px);
+        border: 1px solid rgba(18, 17, 16, 0.115);
+      }
+
+      .hero-ring-2 {
+        width: clamp(460px, 56vw, 680px);
+        border: 1px solid rgba(18, 17, 16, 0.085);
+      }
+
+      .hero-ring-3 {
+        width: clamp(600px, 72vw, 870px);
+        border: 1px solid rgba(18, 17, 16, 0.062);
+      }
+
+      .hero-ring-4 {
+        width: clamp(740px, 88vw, 1060px);
+        border: 1px solid rgba(18, 17, 16, 0.045);
+      }
+
+      .hero-ring-accent {
+        width: clamp(530px, 64vw, 775px);
+        border: 1px dashed rgba(184, 77, 32, 0.22);
+        animation: ring-orbit 120s linear infinite;
+      }
+
+      @keyframes ring-orbit {
+        from {
+          transform: translate(-50%, -50%) rotate(0deg);
+        }
+        to {
+          transform: translate(-50%, -50%) rotate(360deg);
+        }
+      }
+
+      /* Quiet side editorial margins on wide screens */
+      .margin-note {
+        display: none;
+        position: absolute;
+        top: 50%;
+        transform: translateY(-50%);
+        writing-mode: vertical-rl;
+        font-size: 0.78rem;
+        letter-spacing: 0.08em;
+        color: var(--ink-subtle);
+        z-index: 2;
+        user-select: none;
+      }
+
+      .margin-note-left {
+        left: 28px;
+        transform: translateY(-50%) rotate(180deg);
+      }
+
+      .margin-note-right {
+        right: 28px;
+      }
+
+      .hero-inner {
+        position: relative;
+        z-index: 2;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        max-width: 960px;
+        width: 100%;
+      }
+
+      .hero-kicker {
+        margin: 0 0 22px;
+        display: inline-flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: 6px 12px;
+        font-size: 0.92rem;
+        font-weight: 500;
+        color: var(--ink-muted);
+      }
+
+      .kicker-gu {
+        font-family: var(--font-gu);
+        color: var(--accent);
+        font-weight: 600;
+        font-size: 1.02rem;
+      }
+
+      html[lang="gu"] .kicker-gu {
+        font-style: normal;
+      }
+
+      .sep {
+        color: #8f877c;
+        user-select: none;
+      }
+
+      /* Monumental editorial headline */
+      .coming-soon {
+        margin: 0;
+        font-family: var(--font-display);
+        font-weight: 400;
+        font-size: clamp(4.2rem, 15.2vw, 11.4rem);
+        line-height: 0.91;
+        letter-spacing: -0.04em;
+        color: var(--ink);
+        animation: hero-enter 900ms var(--ease) both;
+      }
+
+      .coming-soon em {
+        font-style: italic;
+        font-weight: 400;
+        color: var(--accent);
+      }
+
+      html[lang="gu"] .coming-soon {
+        font-family: var(--font-gu);
+        font-weight: 700;
+        font-size: clamp(3.3rem, 12vw, 8.2rem);
+        line-height: 1.18;
+        letter-spacing: -0.02em;
+      }
+
+      @keyframes hero-enter {
+        from {
+          opacity: 0;
+          transform: translateY(18px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      .hero-divider {
+        width: 72px;
+        height: 1px;
+        background: var(--ink);
+        margin: 28px auto 26px;
+        opacity: 0.35;
+      }
+
+      .hero-lead {
+        margin: 0;
+        max-width: 46ch;
+        font-size: clamp(1.02rem, 1.55vw, 1.18rem);
+        line-height: 1.65;
+        color: var(--ink-muted);
+      }
+
+      html[lang="gu"] .hero-lead {
+        line-height: 1.82;
+        max-width: 42ch;
+      }
+
+      /* Dual tactile contact controls */
+      .hero-actions {
+        margin-top: 34px;
+        display: inline-flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+      }
+
+      .btn-wipe {
+        position: relative;
+        overflow: hidden;
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 10px;
+        min-height: 50px;
+        padding: 13px 30px;
+        background: var(--ink);
+        color: var(--bg);
+        text-decoration: none;
+        border-radius: 999px;
+        font-size: 0.94rem;
+        font-weight: 500;
+        letter-spacing: 0.01em;
+        white-space: nowrap;
+        z-index: 1;
+        transition: transform 220ms var(--ease);
+      }
+
+      .btn-wipe::before {
+        content: "";
+        position: absolute;
+        inset: 0;
+        background: var(--accent);
+        transform: translateY(101%);
+        transition: transform 280ms var(--ease);
+        z-index: -1;
+      }
+
+      .btn-wipe:hover {
+        transform: translateY(-2px);
+      }
+
+      .btn-wipe:hover::before {
+        transform: translateY(0);
+      }
+
+      .btn-wipe svg {
+        width: 16px;
+        height: 16px;
+        flex-shrink: 0;
+      }
+
+      .btn-copy {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        gap: 7px;
+        min-height: 50px;
+        padding: 12px 18px;
+        border: 1px solid var(--line);
+        background: rgba(255, 255, 255, 0.35);
+        color: var(--ink-muted);
+        border-radius: 999px;
+        font-size: 0.88rem;
+        font-weight: 500;
+        cursor: pointer;
+        white-space: nowrap;
+        transition: border-color 180ms var(--ease), color 180ms var(--ease), background-color 180ms var(--ease);
+      }
+
+      .btn-copy:hover {
+        border-color: var(--ink);
+        color: var(--ink);
+        background: rgba(255, 255, 255, 0.7);
+      }
+
+      .btn-copy.is-copied {
+        border-color: var(--accent);
+        color: var(--accent);
+      }
+
+      .btn-copy svg {
+        width: 15px;
+        height: 15px;
+        flex-shrink: 0;
+      }
+
+      .hero-meta {
+        margin: 18px 0 0;
+        font-size: 0.86rem;
+        color: var(--ink-subtle);
+        display: inline-flex;
+        flex-wrap: wrap;
+        align-items: center;
+        justify-content: center;
+        gap: 4px 10px;
+      }
+
+      /* Inverted Dark Editorial Band — Interactive Diet + Mood Preview */
+      .dark-band {
+        background: var(--dark-bg);
+        color: var(--dark-ink);
+        padding-block: 68px;
+        position: relative;
+        scroll-margin-top: 66px;
+      }
+
+      .dark-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 36px;
+        align-items: start;
+      }
+
+      .dark-intro-eyebrow {
+        margin: 0 0 12px;
+        font-size: 0.86rem;
+        font-weight: 500;
+        color: var(--accent-bright);
+      }
+
+      .dark-title {
+        margin: 0;
+        font-family: var(--font-display);
+        font-size: clamp(2.15rem, 4.4vw, 3.4rem);
+        font-weight: 400;
+        line-height: 1.06;
+        letter-spacing: -0.025em;
+        color: var(--dark-ink);
+        text-wrap: balance;
+      }
+
+      .dark-title em {
+        font-style: italic;
+        color: var(--accent-bright);
+      }
+
+      html[lang="gu"] .dark-title {
+        font-family: var(--font-gu);
+        font-weight: 700;
+        font-size: clamp(1.9rem, 3.8vw, 2.7rem);
+        line-height: 1.32;
+      }
+
+      .dark-sub {
+        margin: 16px 0 0;
+        font-size: 0.96rem;
+        line-height: 1.68;
+        color: var(--dark-muted);
+        max-width: 40ch;
+      }
+
+      /* Mood segmented selector */
+      .mood-selector {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 8px;
+        margin-top: 28px;
+      }
+
+      .mood-btn {
+        border: 1px solid var(--dark-line);
+        background: transparent;
+        color: var(--dark-muted);
+        padding: 10px 18px;
+        min-height: 44px;
+        border-radius: 999px;
+        font-size: 0.88rem;
+        font-weight: 500;
+        cursor: pointer;
+        white-space: nowrap;
+        transition: border-color 200ms var(--ease), background-color 200ms var(--ease), color 200ms var(--ease);
+      }
+
+      .mood-btn:hover {
+        border-color: var(--dark-muted);
+        color: var(--dark-ink);
+      }
+
+      .mood-btn[aria-pressed="true"] {
+        background: var(--dark-ink);
+        border-color: var(--dark-ink);
+        color: var(--dark-bg);
+      }
+
+      /* Sleek underline dietary rule selector */
+      .diet-tabs {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px 20px;
+        border-bottom: 1px solid var(--dark-line);
+        margin-bottom: 22px;
+      }
+
+      .diet-btn {
+        position: relative;
+        border: 0;
+        background: transparent;
+        color: var(--dark-subtle);
+        padding: 10px 0 12px;
+        min-height: 44px;
+        font-size: 0.88rem;
+        font-weight: 500;
+        cursor: pointer;
+        white-space: nowrap;
+        transition: color 200ms var(--ease);
+      }
+
+      .diet-btn::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: -1px;
+        height: 2px;
+        background: var(--accent-bright);
+        transform: scaleX(0);
+        transform-origin: left center;
+        transition: transform 240ms var(--ease);
+      }
+
+      .diet-btn:hover {
+        color: var(--dark-ink);
+      }
+
+      .diet-btn[aria-pressed="true"] {
+        color: var(--dark-ink);
+      }
+
+      .diet-btn[aria-pressed="true"]::after {
+        transform: scaleX(1);
+      }
+
+      /* Clean typographic suggestion showcase */
+      .suggestion-panel {
+        padding-top: 0;
+      }
+
+      .suggestion-body {
+        transition: opacity 200ms var(--ease), transform 200ms var(--ease);
+      }
+
+      .suggestion-body.is-updating {
+        opacity: 0.2;
+        transform: translateY(6px);
+      }
+
+      .suggestion-note {
+        margin: 0 0 16px;
+        font-size: 0.82rem;
+        color: var(--dark-subtle);
+      }
+
+      .best-label {
+        margin: 0 0 6px;
+        font-size: 0.82rem;
+        font-weight: 600;
+        color: var(--accent-bright);
+      }
+
+      .best-dish {
+        margin: 0;
+        font-family: var(--font-display);
+        font-size: clamp(1.9rem, 3.6vw, 2.75rem);
+        font-weight: 400;
+        line-height: 1.12;
+        letter-spacing: -0.02em;
+        color: var(--dark-ink);
+      }
+
+      html[lang="gu"] .best-dish {
+        font-family: var(--font-gu);
+        font-weight: 600;
+        font-size: clamp(1.55rem, 2.8vw, 2.1rem);
+        line-height: 1.4;
+      }
+
+      .best-why {
+        margin: 10px 0 0;
+        font-size: 0.94rem;
+        color: var(--dark-muted);
+      }
+
+      .alt-list {
+        list-style: none;
+        margin: 26px 0 0;
+        padding: 18px 0 0;
+        border-top: 1px solid var(--dark-line);
+        display: grid;
+        gap: 14px;
+      }
+
+      .alt-label {
+        font-size: 0.8rem;
+        font-weight: 500;
+        color: var(--dark-subtle);
+      }
+
+      .alt-row {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        gap: 16px;
+      }
+
+      .alt-dish {
+        font-size: 1.04rem;
+        font-weight: 500;
+        color: var(--dark-ink);
+      }
+
+      .alt-tag {
+        font-size: 0.84rem;
+        color: var(--dark-subtle);
+        text-align: right;
+        flex-shrink: 0;
+      }
+
+      /* Tighter Editorial Pillars + Inline 4-Step Flow */
+      .pillars-band {
+        padding-block: 64px 48px;
+        border-bottom: 1px solid var(--line);
+      }
+
+      .pillars {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 32px;
+      }
+
+      .pillar {
+        position: relative;
+        padding-top: 18px;
+      }
+
+      .pillar::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        height: 1px;
+        background: var(--ink);
+        transform-origin: left center;
+        transform: scaleX(0);
+        transition: transform 820ms var(--ease);
+      }
+
+      .pillar.is-visible::before {
+        transform: scaleX(1);
+      }
+
+      .pillar-num {
+        font-family: var(--font-display);
+        font-size: 2.55rem;
+        line-height: 1;
+        color: var(--accent);
+        margin-bottom: 10px;
+      }
+
+      .pillar-title {
+        margin: 0;
+        font-family: var(--font-serif-sm);
+        font-size: 1.24rem;
+        font-weight: 500;
+        line-height: 1.3;
+        color: var(--ink);
+      }
+
+      html[lang="gu"] .pillar-title {
+        font-family: var(--font-gu);
+        font-weight: 600;
+        line-height: 1.45;
+      }
+
+      .pillar-text {
+        margin: 8px 0 0;
+        font-size: 0.93rem;
+        line-height: 1.62;
+        color: var(--ink-muted);
+        max-width: 34ch;
+      }
+
+      /* Compact 4-step strip folded directly inside essentials */
+      .flow-strip {
+        margin-top: 48px;
+        padding-top: 28px;
+        border-top: 1px solid var(--line-soft);
+      }
+
+      .flow-label {
+        margin: 0 0 14px;
+        font-size: 0.8rem;
+        font-weight: 600;
+        color: var(--ink-subtle);
+      }
+
+      .flow-list {
+        list-style: none;
+        margin: 0;
+        padding: 0;
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 12px;
+      }
+
+      .flow-item {
+        display: flex;
+        align-items: baseline;
+        gap: 10px;
+        font-size: 0.95rem;
+        font-weight: 500;
+        color: var(--ink);
+      }
+
+      .flow-num {
+        font-family: var(--font-display);
+        font-size: 1.22rem;
+        color: var(--accent);
+        line-height: 1;
+        min-width: 0.9em;
+      }
+
+      .flow-arrow {
+        display: none;
+        color: #9e978d;
+        margin: 0 auto;
+        font-weight: 400;
+      }
+
+      /* Quiet Trust Footer + Studio Sign-off */
+      .site-footer {
+        padding-block: 20px 38px;
+        font-size: 0.88rem;
+        color: var(--ink-muted);
+      }
+
+      .footer-privacy {
+        border-bottom: 1px solid var(--line-soft);
+        margin-bottom: 28px;
+      }
+
+      .privacy-summary {
+        list-style: none;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        gap: 16px;
+        padding-block: 14px;
+        min-height: 48px;
+        cursor: pointer;
+        font-weight: 500;
+        color: var(--ink);
+        transition: color 180ms var(--ease);
+      }
+
+      .privacy-summary::-webkit-details-marker {
+        display: none;
+      }
+
+      .privacy-summary:hover {
+        color: var(--accent);
+      }
+
+      .privacy-chevron {
+        width: 16px;
+        height: 16px;
+        color: var(--ink-subtle);
+        flex-shrink: 0;
+        transition: transform 220ms var(--ease);
+      }
+
+      .footer-privacy[open] .privacy-chevron {
+        transform: rotate(180deg);
+      }
+
+      .privacy-grid {
+        display: grid;
+        grid-template-columns: 1fr;
+        gap: 16px;
+        padding: 4px 0 22px;
+        margin: 0;
+        list-style: none;
+      }
+
+      .privacy-grid li {
+        font-size: 0.89rem;
+        line-height: 1.62;
+        color: var(--ink-muted);
+      }
+
+      .privacy-grid strong {
+        display: block;
+        color: var(--ink);
+        font-weight: 600;
+        margin-bottom: 3px;
+      }
+
+      .footer-bottom {
+        display: flex;
+        flex-direction: column;
+        gap: 16px;
+      }
+
+      .footer-signoff {
+        margin: 0;
+        font-family: var(--font-display);
+        font-size: clamp(2rem, 4.5vw, 3.1rem);
+        line-height: 1;
+        letter-spacing: -0.03em;
+        color: var(--ink);
+      }
+
+      .footer-meta-col {
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+
+      .footer-links {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: center;
+        gap: 6px 20px;
+      }
+
+      .footer-links a {
+        text-decoration: none;
+        min-height: 36px;
+        display: inline-flex;
+        align-items: center;
+        transition: color 180ms var(--ease);
+      }
+
+      .footer-links a:hover {
+        color: var(--accent);
+      }
+
+      .footer-copy {
+        margin: 0;
+        font-size: 0.84rem;
+        color: var(--ink-subtle);
+      }
+
+      /* Mobile narrow tweaks */
+      @media (max-width: 520px) {
+        .hero-ring-1 {
+          width: 248px;
+        }
+        .hero-ring-2 {
+          width: 344px;
+        }
+        .hero-ring-accent {
+          width: 392px;
+        }
+        .hero-ring-3 {
+          width: 440px;
+        }
+        .hero-ring-4 {
+          width: 536px;
+        }
+      }
+
+      @media (max-width: 480px) {
+        .hero-kicker {
+          flex-direction: column;
+          gap: 2px;
+        }
+
+        .hero-kicker .sep,
+        .hero-meta .sep {
+          display: none;
+        }
+
+        .hero-meta {
+          gap: 4px 14px;
+        }
+      }
+
+      @media (max-width: 440px) {
+        .container {
+          padding-inline: 18px;
+        }
+
+        .hero {
+          padding-block: 44px 56px;
+        }
+
+        .hero-actions {
+          width: 100%;
+          flex-direction: column;
+        }
+
+        .btn-wipe,
+        .btn-copy {
+          width: 100%;
+          max-width: 300px;
+        }
+
+        .alt-row {
+          flex-direction: column;
+          gap: 2px;
+        }
+
+        .alt-tag {
+          text-align: left;
+        }
+      }
+
+      /* Tablet & Desktop */
+      @media (min-width: 640px) {
+        .container {
+          padding-inline: 32px;
+        }
+
+        .privacy-grid {
+          grid-template-columns: repeat(3, 1fr);
+          gap: 28px;
+        }
+
+        .flow-list {
+          grid-template-columns: repeat(2, 1fr);
+          gap: 20px 32px;
+        }
+
+        .footer-bottom {
+          flex-direction: row;
+          align-items: flex-end;
+          justify-content: space-between;
+        }
+
+        .footer-meta-col {
+          align-items: flex-end;
+          text-align: right;
+        }
+      }
+
+      @media (min-width: 900px) {
+        .dark-band {
+          padding-block: 80px;
+        }
+
+        .dark-grid {
+          grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+          gap: 64px;
+          align-items: center;
+        }
+
+        .pillars-band {
+          padding-block: 76px 52px;
+        }
+
+        .pillars {
+          grid-template-columns: repeat(3, 1fr);
+          gap: 44px;
+        }
+
+        .flow-list {
+          display: flex;
+          align-items: baseline;
+          justify-content: space-between;
+          gap: 12px;
+        }
+
+        .flow-item {
+          flex: 1 1 0;
+        }
+
+        .flow-item:last-child {
+          flex: 0 0 auto;
+        }
+
+        .flow-arrow {
+          display: inline-block;
+        }
+      }
+
+      @media (min-width: 1180px) {
+        .margin-note {
+          display: block;
+        }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        html {
+          scroll-behavior: auto;
+        }
+
+        .hero-ring-accent,
+        .coming-soon {
+          animation: none;
+        }
+
+        .hero-rings {
+          transform: none !important;
+        }
+
+        .pillar::before {
+          transform: scaleX(1);
+        }
+
+        .reveal {
+          opacity: 1;
+          transform: none;
+        }
+
+        *,
+        *::before,
+        *::after {
+          transition-duration: 0.01ms !important;
+        }
+      }
+
+      @media print {
+        body::after,
+        .hero-glow,
+        .hero-rings,
+        .margin-note,
+        .lang-toggle,
+        .btn-copy,
+        .skip-link,
+        .privacy-chevron {
+          display: none;
+        }
+
+        .site-header {
+          position: static;
+          background: #ffffff;
+          border-bottom: 1px solid #000000;
+        }
+
+        .dark-band {
+          background: #ffffff;
+          color: #000000;
+          border-block: 1px solid #000000;
+        }
+
+        .dark-title,
+        .best-dish,
+        .alt-dish,
+        .dark-sub,
+        .suggestion-note,
+        .alt-tag,
+        .best-why {
+          color: #000000;
+        }
+
+        .reveal {
+          opacity: 1;
+          transform: none;
+        }
+
+        .btn-wipe {
+          background: #ffffff;
+          color: #000000;
+          border: 1px solid #000000;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <a class="skip-link" href="#main" data-i18n="skip">Skip to content</a>
+
+    <header class="site-header">
+      <div class="container header-inner">
+        <a class="brand" id="brand-link" href="#top" aria-label="Swaadam home">
+          <svg
+            class="brand-mark"
+            xmlns="http://www.w3.org/2000/svg"
+            viewBox="162 161 700 700"
+            role="img"
+            aria-label="Swaadam logo"
+          >
+            <g>
+              <path
+                fill="none"
+                stroke="#C2592B"
+                stroke-width="34"
+                stroke-linecap="round"
+                d="M 364 470 C 304 452, 286 398, 306 346 C 320 310, 346 286, 332 252"
+              />
+              <g transform="translate(544, 434) rotate(15)">
+                <path
+                  fill="#2F6B4F"
+                  d="M -188 0 L 188 0 C 198 0, 204 -7, 204 -15 C 204 -24, 196 -30, 184 -30 L -184 -30 C -196 -30, -204 -24, -204 -15 C -204 -7, -198 0, -188 0 Z M -182 -26 C -160 -86, -88 -110, 0 -110 C 88 -110, 160 -86, 182 -26 Z M -36 -104 C -36 -134, -20 -150, 0 -150 C 20 -150, 36 -134, 36 -104 Z"
+                />
+              </g>
+              <path
+                fill="none"
+                stroke="#C2592B"
+                stroke-width="34"
+                stroke-linecap="round"
+                d="M 286 562 C 196 540, 196 642, 306 644"
+              />
+              <path
+                fill="none"
+                stroke="#C2592B"
+                stroke-width="34"
+                stroke-linecap="round"
+                d="M 738 562 C 828 540, 828 642, 718 644"
+              />
+              <path
+                fill="#C2592B"
+                d="M 284 526 L 740 526 C 749 526, 754 532, 754 542 C 754 554, 746 560, 740 570 C 728 686, 656 772, 568 782 C 530 786, 494 786, 456 782 C 368 772, 296 686, 284 570 C 278 560, 270 554, 270 542 C 270 532, 275 526, 284 526 Z"
+              />
+            </g>
+          </svg>
+          <span>Swaadam</span>
+        </a>
+
+        <div class="lang-toggle" id="lang-group" role="group" aria-label="Language switcher">
+          <button
+            type="button"
+            class="lang-btn"
+            id="btn-en"
+            data-lang-btn="en"
+            lang="en"
+            aria-pressed="true"
+          >
+            EN
+          </button>
+          <button
+            type="button"
+            class="lang-btn"
+            id="btn-gu"
+            data-lang-btn="gu"
+            lang="gu"
+            aria-pressed="false"
+          >
+            ગુજરાતી
+          </button>
+        </div>
+      </div>
+      <div class="scroll-progress" id="scroll-progress" aria-hidden="true"></div>
+    </header>
+
+    <main id="main">
+      <div id="top"></div>
+
+      <!-- 1. Atmospheric Editorial Coming Soon Poster -->
+      <section class="hero" id="hero" aria-labelledby="coming-soon-heading">
+        <div class="hero-glow" aria-hidden="true"></div>
+
+        <!-- Mathematically centered concentric background rings -->
+        <div class="hero-rings" aria-hidden="true">
+          <div class="hero-ring hero-ring-4"></div>
+          <div class="hero-ring hero-ring-3"></div>
+          <div class="hero-ring hero-ring-accent"></div>
+          <div class="hero-ring hero-ring-2"></div>
+          <div class="hero-ring hero-ring-1"></div>
+        </div>
+
+        <span class="margin-note margin-note-left" data-i18n="marginLeft">Indian home kitchens</span>
+        <span class="margin-note margin-note-right" data-i18n="marginRight">Gujarati &amp; English</span>
+
+        <div class="container hero-inner">
+          <p class="hero-kicker">
+            <span class="kicker-gu" id="live-kitchen-note">આજે શું બનાવીએ?</span>
+            <span class="sep" aria-hidden="true">·</span>
+            <span data-i18n="eyebrowBeta">Early Beta · Android &amp; iOS</span>
+          </p>
+
+          <h1 id="coming-soon-heading" class="coming-soon">
+            <span class="lang-only-en">Coming <em>Soon</em></span>
+            <span class="lang-only-gu">ટૂંક સમયમાં</span>
+          </h1>
+
+          <div class="hero-divider" aria-hidden="true"></div>
+
+          <p class="hero-lead" data-i18n="heroLead">
+            A quiet daily kitchen assistant for Indian homes—choosing realistic everyday meals around your family's rules and today's mood.
+          </p>
+
+          <div class="hero-actions">
+            <a
+              class="btn-wipe"
+              href="mailto:hello@swaadam.app?subject=Swaadam%20Early%20Beta"
+            >
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <rect x="2" y="4" width="20" height="16" rx="2" />
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7" />
+              </svg>
+              <span>hello@swaadam.app</span>
+            </a>
+
+            <button type="button" class="btn-copy" id="copy-email-btn">
+              <svg
+                viewBox="0 0 24 24"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="1.8"
+                stroke-linecap="round"
+                stroke-linejoin="round"
+                aria-hidden="true"
+              >
+                <rect x="9" y="9" width="13" height="13" rx="2" />
+                <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1" />
+              </svg>
+              <span id="copy-label" data-i18n="copyBtn">Copy email</span>
+            </button>
+          </div>
+
+          <p class="hero-meta">
+            <span data-i18n="metaAndroid">Android &amp; iOS</span>
+            <span class="sep" aria-hidden="true">·</span>
+            <span data-i18n="metaLangs">Gujarati &amp; English</span>
+            <span class="sep" aria-hidden="true">·</span>
+            <span data-i18n="metaFree">Free to start</span>
+          </p>
+        </div>
+      </section>
+
+      <!-- 2. High-Contrast Inverted Editorial Mood Showcase -->
+      <section class="dark-band" id="mood-preview" aria-labelledby="dark-heading">
+        <div class="container dark-grid">
+          <div class="reveal">
+            <p class="dark-intro-eyebrow" data-i18n="darkEyebrow">How a day feels</p>
+            <h2 id="dark-heading" class="dark-title">
+              <span class="lang-only-en">One best match.<br /><em>Two backups.</em></span>
+              <span class="lang-only-gu">૧ ઉત્તમ પસંદગી.<br />૨ સરળ વિકલ્પો.</span>
+            </h2>
+            <p class="dark-sub" data-i18n="darkSub">
+              Pick today's energy and Swaadam narrows dinner to three realistic choices—no pantry list, no fixed thali.
+            </p>
+
+            <div class="mood-selector" role="group" id="mood-group" aria-label="Today's mood">
+              <button type="button" class="mood-btn" data-mood="tired" aria-pressed="true" data-i18n="moodTired">
+                Tired today
+              </button>
+              <button type="button" class="mood-btn" data-mood="normal" aria-pressed="false" data-i18n="moodNormal">
+                Normal day
+              </button>
+              <button type="button" class="mood-btn" data-mood="time" aria-pressed="false" data-i18n="moodTime">
+                Have time
+              </button>
+            </div>
+          </div>
+
+          <div class="suggestion-panel reveal reveal-delay-1" id="suggestion-panel">
+            <div class="diet-tabs" role="group" id="diet-group" aria-label="Dietary rule">
+              <button type="button" class="diet-btn" data-diet="veg" aria-pressed="false" data-i18n="dietVeg">
+                Veg
+              </button>
+              <button type="button" class="diet-btn" data-diet="swaminarayan" aria-pressed="true" data-i18n="dietSwaminarayan">
+                Swaminarayan Jain
+              </button>
+              <button type="button" class="diet-btn" data-diet="jain" aria-pressed="false" data-i18n="dietJain">
+                Strict Jain
+              </button>
+              <button type="button" class="diet-btn" data-diet="vegan" aria-pressed="false" data-i18n="dietVegan">
+                Vegan
+              </button>
+            </div>
+
+            <div class="suggestion-body" id="suggestion-body" aria-live="polite">
+              <p class="suggestion-note" id="suggestion-note">
+                Example · Swaminarayan Jain
+              </p>
+              <p class="best-label" data-i18n="bestLabel">Best match</p>
+              <h3 class="best-dish" id="best-dish">Moong dal khichdi &amp; kadhi</h3>
+              <p class="best-why" id="best-why">Warm, comforting, and effortless after a long day.</p>
+
+              <ul class="alt-list">
+                <li class="alt-label" data-i18n="altLabel">2 practical alternatives</li>
+                <li class="alt-row">
+                  <span class="alt-dish" id="alt1-dish">Vaghareli rotli &amp; dahi</span>
+                  <span class="alt-tag" id="alt1-tag">Quick meal</span>
+                </li>
+                <li class="alt-row">
+                  <span class="alt-dish" id="alt2-dish">Simple dal &amp; jeera bhat</span>
+                  <span class="alt-tag" id="alt2-tag">One-pot light</span>
+                </li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. Tight Editorial Pillars + Compact 4-Step Flow -->
+      <section class="pillars-band" id="essentials" aria-label="Core principles">
+        <div class="container">
+          <div class="pillars">
+            <article class="pillar reveal">
+              <div class="pillar-num">01</div>
+              <h2 class="pillar-title" data-i18n="p1Title">Household-first</h2>
+              <p class="pillar-text" data-i18n="p1Text">
+                Remembers likes, dislikes, allergies, and dietary rules — Veg, Swaminarayan Jain, Strict Jain, Vegan.
+              </p>
+            </article>
+
+            <article class="pillar reveal reveal-delay-1">
+              <div class="pillar-num">02</div>
+              <h2 class="pillar-title" data-i18n="p2Title">Mood &amp; kitchen reality</h2>
+              <p class="pillar-text" data-i18n="p2Text">
+                1 best match + 2 practical alternatives based on effort and what's at home. No pantry inventory or fixed thali.
+              </p>
+            </article>
+
+            <article class="pillar reveal reveal-delay-2">
+              <div class="pillar-num">03</div>
+              <h2 class="pillar-title" data-i18n="p3Title">Learns what you cook</h2>
+              <p class="pillar-text" data-i18n="p3Text">
+                Tracks meals actually prepared so the same dishes don't repeat too often.
+              </p>
+            </article>
+          </div>
+
+          <div class="flow-strip reveal" aria-labelledby="flow-heading">
+            <p id="flow-heading" class="flow-label" data-i18n="flowLabel">How it works</p>
+            <ol class="flow-list">
+              <li class="flow-item">
+                <span class="flow-num">1</span>
+                <span data-i18n="s1">Set household rules</span>
+                <span class="flow-arrow" aria-hidden="true">→</span>
+              </li>
+              <li class="flow-item">
+                <span class="flow-num">2</span>
+                <span data-i18n="s2">Share today's mood</span>
+                <span class="flow-arrow" aria-hidden="true">→</span>
+              </li>
+              <li class="flow-item">
+                <span class="flow-num">3</span>
+                <span data-i18n="s3">Get 3 practical ideas</span>
+                <span class="flow-arrow" aria-hidden="true">→</span>
+              </li>
+              <li class="flow-item">
+                <span class="flow-num">4</span>
+                <span data-i18n="s4">Mark cooked</span>
+              </li>
+            </ol>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer">
+      <div class="container">
+        <details class="footer-privacy" id="privacy-details">
+          <summary class="privacy-summary">
+            <span data-i18n="privacyTitle">Privacy &amp; Data Commitment</span>
+            <svg
+              class="privacy-chevron"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              stroke-width="1.8"
+              stroke-linecap="round"
+              stroke-linejoin="round"
+              aria-hidden="true"
+            >
+              <path d="m6 9 6 6 6-6" />
+            </svg>
+          </summary>
+          <ul class="privacy-grid">
+            <li>
+              <strong data-i18n="pr1Title">No sensitive profiling</strong>
+              <span data-i18n="pr1Text">Only meal preferences and dietary rules needed to suggest food.</span>
+            </li>
+            <li>
+              <strong data-i18n="pr2Title">Household data stays private</strong>
+              <span data-i18n="pr2Text">Family likes, allergies, and meal history stay private and are never sold.</span>
+            </li>
+            <li>
+              <strong data-i18n="pr3Title">In-app account deletion</strong>
+              <span data-i18n="pr3Text">Delete your account and household data directly inside the app anytime.</span>
+            </li>
+          </ul>
+        </details>
+
+        <div class="footer-bottom">
+          <p class="footer-signoff">Swaadam</p>
+          <div class="footer-meta-col">
+            <nav class="footer-links" id="footer-nav" aria-label="Footer">
+              <a href="https://swaadam.app">swaadam.app</a>
+              <a href="mailto:hello@swaadam.app">hello@swaadam.app</a>
+              <a href="#privacy-details" id="privacy-footer-link" data-i18n="footerPrivacy">Privacy</a>
+            </nav>
+            <p class="footer-copy" data-i18n="footerCopy">© 2026 Swaadam</p>
+          </div>
+        </div>
+      </div>
+    </footer>
+
+    <script>
+      (function () {
+        var STORAGE_KEY = "swaadam_lang";
+        var EMAIL = "hello@swaadam.app";
+        var currentLang = "en";
+        var currentMood = "tired";
+        var currentDiet = "swaminarayan";
+
+        var COPY = {
+          en: {
+            pageTitle: "Swaadam — Coming Soon",
+            skip: "Skip to content",
+            eyebrowBeta: "Early Beta · Android & iOS",
+            marginLeft: "Indian home kitchens",
+            marginRight: "Gujarati & English",
+            heroLead:
+              "A quiet daily kitchen assistant for Indian homes—choosing realistic everyday meals around your family's rules and today's mood.",
+            copyBtn: "Copy email",
+            copiedBtn: "Copied",
+            metaAndroid: "Android & iOS",
+            metaLangs: "Gujarati & English",
+            metaFree: "Free to start",
+            darkEyebrow: "How a day feels",
+            darkSub:
+              "Switch dietary rule and today's energy to see how Swaadam narrows meals to three realistic choices—no pantry list, no fixed thali.",
+            dietVeg: "Veg",
+            dietSwaminarayan: "Swaminarayan Jain",
+            dietJain: "Strict Jain",
+            dietVegan: "Vegan",
+            moodTired: "Tired today",
+            moodNormal: "Normal day",
+            moodTime: "Have time",
+            examplePrefix: "Example · ",
+            bestLabel: "Best match",
+            altLabel: "2 practical alternatives",
+            p1Title: "Household-first",
+            p1Text:
+              "Remembers likes, dislikes, allergies, and dietary rules — Veg, Swaminarayan Jain, Strict Jain, Vegan.",
+            p2Title: "Mood & kitchen reality",
+            p2Text:
+              "1 best match + 2 practical alternatives based on effort and what's at home. No pantry inventory or fixed thali.",
+            p3Title: "Learns what you cook",
+            p3Text:
+              "Tracks meals actually prepared so the same dishes don't repeat too often.",
+            flowLabel: "How it works",
+            s1: "Set household rules",
+            s2: "Share today's mood",
+            s3: "Get 3 practical ideas",
+            s4: "Mark cooked",
+            privacyTitle: "Privacy & Data Commitment",
+            pr1Title: "No sensitive profiling",
+            pr1Text: "Only meal preferences and dietary rules needed to suggest food.",
+            pr2Title: "Household data stays private",
+            pr2Text: "Family likes, allergies, and meal history stay private and are never sold.",
+            pr3Title: "In-app account deletion",
+            pr3Text: "Delete your account and household data directly inside the app anytime.",
+            footerCopy: "© 2026 Swaadam",
+            footerPrivacy: "Privacy",
+            ariaBrand: "Swaadam home",
+            ariaLang: "Language switcher",
+            ariaFooterNav: "Footer",
+            ariaEssentials: "Core principles",
+            ariaMood: "Today's mood",
+            ariaDiet: "Dietary rule",
+            mealMorning: "Morning kitchen · આજે શું બનાવીએ?",
+            mealAfternoon: "Midday kitchen · આજે શું બનાવીએ?",
+            mealEvening: "Evening kitchen · આજે શું બનાવીએ?"
+          },
+          gu: {
+            pageTitle: "Swaadam — ટૂંક સમયમાં આવી રહ્યું છે",
+            skip: "સીધા મુખ્ય ભાગ પર જાઓ",
+            eyebrowBeta: "Android અને iOS બીટા",
+            marginLeft: "ભારતીય ઘરનું રસોડું",
+            marginRight: "ગુજરાતી અને અંગ્રેજી",
+            heroLead:
+              "ઘરના સૌની પસંદ અને આજના મૂડ મુજબ, રોજ શું બનાવવું એ સહેલાઈથી નક્કી કરવા માટે ભારતીય ઘરોની પોતાની એપ.",
+            copyBtn: "ઇમેઇલ કોપી કરો",
+            copiedBtn: "કોપી થઈ ગયું",
+            metaAndroid: "Android અને iOS",
+            metaLangs: "ગુજરાતી અને અંગ્રેજી",
+            metaFree: "શરૂઆતમાં મફત",
+            darkEyebrow: "આજનો અંદાજ",
+            darkSub:
+              "આહાર નિયમ અને આજની સગવડ બદલીને જુઓ — Swaadam ત્રણ યોગ્ય વિકલ્પો આપે છે. લાંબી યાદી કે બંધાયેલી થાળી વગર.",
+            dietVeg: "શાકાહારી",
+            dietSwaminarayan: "સ્વામિનારાયણ જૈન",
+            dietJain: "ચુસ્ત જૈન",
+            dietVegan: "વીગન",
+            moodTired: "આજે થાક લાગ્યો છે",
+            moodNormal: "રોજ જેવો દિવસ",
+            moodTime: "આજે સમય છે",
+            examplePrefix: "ઉદાહરણ · ",
+            bestLabel: "ઉત્તમ પસંદગી",
+            altLabel: "૨ સરળ વિકલ્પો",
+            p1Title: "તમારા ઘર મુજબ",
+            p1Text:
+              "ઘરના સૌની પસંદ-નાપસંદ, એલર્જી અને નિયમો યાદ રાખે છે — શાકાહારી, સ્વામિનારાયણ જૈન, ચુસ્ત જૈન કે વીગન.",
+            p2Title: "આજનો મૂડ અને સગવડ",
+            p2Text:
+              "ઘરમાં જે હોય અને જેટલો સમય હોય, તે મુજબ ૧ ઉત્તમ અને ૨ સરળ વિકલ્પો. વસ્તુઓની લાંબી યાદી કે બંધાયેલી થાળીની ઝંઝટ નહીં.",
+            p3Title: "તમારી રસોઈની ટેવ સમજે છે",
+            p3Text:
+              "ખરેખર શું બન્યું એની નોંધ રાખે છે, જેથી એકનું એક જમવાનું વારંવાર ન આવે.",
+            flowLabel: "કેવી રીતે કામ કરે છે",
+            s1: "ઘરના નિયમો નક્કી કરો",
+            s2: "આજનો મૂડ જણાવો",
+            s3: "૩ યોગ્ય વિકલ્પો મેળવો",
+            s4: "બની ગયું એ નોંધો",
+            privacyTitle: "ખાનગીપણું અને ડેટાની કાળજી",
+            pr1Title: "કોઈ બિનજરૂરી માહિતી નહીં",
+            pr1Text:
+              "ફક્ત જમવાનું સૂચવવા પૂરતી પસંદ અને નિયમો જ વપરાય છે — અંગત જીવનની કોઈ વધારાની નોંધ નહીં.",
+            pr2Title: "ઘરની વિગત ખાનગી રહે છે",
+            pr2Text:
+              "પરિવારની પસંદ, એલર્જી અને રસોઈની નોંધ ખાનગી જ રહેશે — કોઈને આપવામાં કે વેચવામાં નહીં આવે.",
+            pr3Title: "એપમાંથી જ એકાઉન્ટ કાઢો",
+            pr3Text:
+              "ગમે ત્યારે એપમાંથી જ તમારું એકાઉન્ટ અને બધી વિગતો કાયમ માટે કાઢી શકશો.",
+            footerCopy: "© 2026 Swaadam",
+            footerPrivacy: "ખાનગીપણું",
+            ariaBrand: "Swaadam મુખ્ય પાનું",
+            ariaLang: "ભાષા બદલો",
+            ariaFooterNav: "નીચેની લિંક્સ",
+            ariaEssentials: "ખાસિયતો",
+            ariaMood: "આજનો મૂડ",
+            ariaDiet: "આહાર નિયમ",
+            mealMorning: "સવારની રસોઈ · આજે શું બનાવીએ?",
+            mealAfternoon: "બપોરની રસોઈ · આજે શું બનાવીએ?",
+            mealEvening: "સાંજની રસોઈ · આજે શું બનાવીએ?"
+          }
+        };
+
+        var DIET_LABEL_KEY = {
+          veg: "dietVeg",
+          swaminarayan: "dietSwaminarayan",
+          jain: "dietJain",
+          vegan: "dietVegan"
+        };
+
+        var MEALS = {
+          en: {
+            veg: {
+              tired: {
+                best: "Vaghareli khichdi & papad",
+                why: "Quick, warm, and filling with everyday kitchen staples.",
+                alt1: "Bataka-paua & dahi",
+                tag1: "Quick meal",
+                alt2: "Mag-bhat & pickle",
+                tag2: "One-pot light"
+              },
+              normal: {
+                best: "Sev tameta & bajra rotlo",
+                why: "Everyday comfort—savory, quick, and not cooked recently.",
+                alt1: "Ringan bataka & rotli",
+                tag1: "Home classic",
+                alt2: "Tuvar dal, bhat & kachumber",
+                tag2: "Balanced meal"
+              },
+              time: {
+                best: "Dal dhokli",
+                why: "Worth a few extra minutes—wholesome and loved across ages.",
+                alt1: "Ringan no olo & rotlo",
+                tag1: "Roasted flavor",
+                alt2: "Vegetable pulao & raita",
+                tag2: "Special dinner"
+              }
+            },
+            swaminarayan: {
+              tired: {
+                best: "Moong dal khichdi & kadhi",
+                why: "Warm, comforting, and effortless after a long day.",
+                alt1: "Vaghareli rotli & dahi",
+                tag1: "Quick meal",
+                alt2: "Simple dal & jeera bhat",
+                tag2: "One-pot light"
+              },
+              normal: {
+                best: "Dudhi chana dal & rotli",
+                why: "Balanced everyday cooking—light on prep, not cooked recently.",
+                alt1: "Bhindi sabzi & bhakri",
+                tag1: "Dry sabzi",
+                alt2: "Tuvar dal, bhat & cucumber",
+                tag2: "Classic home meal"
+              },
+              time: {
+                best: "Dal dhokli",
+                why: "Worth the extra few minutes—filling and loved across ages.",
+                alt1: "Handvo & coriander chutney",
+                tag1: "Hearty bake",
+                alt2: "Methi thepla & dry sabzi",
+                tag2: "Great for leftovers"
+              }
+            },
+            jain: {
+              tired: {
+                best: "Plain moong khichdi & ghee",
+                why: "Pure, gentle, and ready quickly without onion, garlic, or roots.",
+                alt1: "Vaghareli dal & rotli",
+                tag1: "Light meal",
+                alt2: "Tempered curd rice",
+                tag2: "Cooling & easy"
+              },
+              normal: {
+                best: "Turiya-moong dal & rotli",
+                why: "Clean everyday sabzi following strict Jain preferences.",
+                alt1: "Dudhi sabzi & bhakri",
+                tag1: "Mild & simple",
+                alt2: "Bhindi sabzi & phulka",
+                tag2: "Quick dry sabzi"
+              },
+              time: {
+                best: "Jain dal dhokli",
+                why: "A slow, soothing family favorite with zero root vegetables.",
+                alt1: "Moong dal chilla & kadhi",
+                tag1: "Protein-rich",
+                alt2: "Panchratna dal & jeera bhat",
+                tag2: "Five-lentil meal"
+              }
+            },
+            vegan: {
+              tired: {
+                best: "Oil-tadka moong khichdi",
+                why: "Plant-based comfort—simple one-pot meal with zero dairy.",
+                alt1: "Lemon rice & roasted peanuts",
+                tag1: "Quick meal",
+                alt2: "Tomato dal & steamed rice",
+                tag2: "Light & warm"
+              },
+              normal: {
+                best: "Dudhi chana dal & dry phulka",
+                why: "Nourishing everyday dal-sabzi prepared without ghee or curd.",
+                alt1: "Bhindi sabzi & bajra rotlo",
+                tag1: "Dry sabzi",
+                alt2: "Chana masala & jeera rice",
+                tag2: "Hearty plant meal"
+              },
+              time: {
+                best: "Dal dhokli (oil-tadka)",
+                why: "Full of flavor and comfort with no ghee or dairy needed.",
+                alt1: "Kobi-vatana sabzi & rotli",
+                tag1: "Everyday fresh",
+                alt2: "Tuvar dal & veg pulao",
+                tag2: "Weekend spread"
+              }
+            }
+          },
+          gu: {
+            veg: {
+              tired: {
+                best: "વઘારેલી ખીચડી અને પાપડ",
+                why: "ઘરની સામાન્ય સામગ્રીમાં ઝટપટ અને ગરમાગરમ તૈયાર.",
+                alt1: "બટાકા-પૌંઆ અને દહીં",
+                tag1: "ઝટપટ તૈયાર",
+                alt2: "મગ-ભાત અને અથાણું",
+                tag2: "હળવું જમવાનું"
+              },
+              normal: {
+                best: "સેવ ટામેટા અને બાજરાનો રોટલો",
+                why: "સ્વાદિષ્ટ અને રોજ માટે સરળ — હાલમાં બન્યું નથી.",
+                alt1: "રીંગણ-બટાકા અને રોટલી",
+                tag1: "ઘરનું કાયમી શાક",
+                alt2: "તુવેર દાળ, ભાત અને કચુંબર",
+                tag2: "સમતોલ ભોજન"
+              },
+              time: {
+                best: "દાળ ઢોકળી",
+                why: "થોડો સમય હોય ત્યારે — સૌને ભાવે એવું ભરપેટ જમવાનું.",
+                alt1: "રીંગણનો ઓળો અને રોટલો",
+                tag1: "શેકેલો સ્વાદ",
+                alt2: "વેજ પુલાવ અને રાયતું",
+                tag2: "ખાસ રાતનું ભોજન"
+              }
+            },
+            swaminarayan: {
+              tired: {
+                best: "મગની દાળની ખીચડી અને કઢી",
+                why: "હળવું, ઘરગથ્થુ અને થાકેલા દિવસે સૌથી સરળ.",
+                alt1: "વઘારેલી રોટલી અને દહીં",
+                tag1: "ઝટપટ તૈયાર",
+                alt2: "સાદી દાળ અને જીરા ભાત",
+                tag2: "હળવું જમવાનું"
+              },
+              normal: {
+                best: "દૂધી ચણાદાળ અને રોટલી",
+                why: "રોજનું સમતોલ શાક — વધારે તૈયારી વિના, હાલમાં બન્યું નથી.",
+                alt1: "ભીંડાનું શાક અને ભાખરી",
+                tag1: "સૂકું શાક",
+                alt2: "તુવેર દાળ, ભાત અને કાકડી",
+                tag2: "ઘરનું કાયમી જમવાનું"
+              },
+              time: {
+                best: "દાળ ઢોકળી",
+                why: "થોડો વધુ સમય હોય ત્યારે — સૌને ભાવે એવું ભરપેટ જમવાનું.",
+                alt1: "હાંડવો અને કોથમીરની ચટણી",
+                tag1: "ગરમાગરમ જમવાનું",
+                alt2: "મેથીના થેપલા અને સૂકું શાક",
+                tag2: "બીજે દિવસે પણ ચાલે"
+              }
+            },
+            jain: {
+              tired: {
+                best: "સાદી મગની ખીચડી અને ઘી",
+                why: "ડુંગળી, લસણ કે કંદમૂળ વગર સાદું અને ઝડપી ભોજન.",
+                alt1: "વઘારેલી દાળ અને રોટલી",
+                tag1: "હળવું જમવાનું",
+                alt2: "વઘારેલા દહીં-ભાત",
+                tag2: "ઠંડું અને સરળ"
+              },
+              normal: {
+                best: "તુરિયા-મગની દાળ અને રોટલી",
+                why: "ચુસ્ત જૈન નિયમો મુજબ રોજનું સાદું અને શુદ્ધ શાક.",
+                alt1: "દૂધીનું શાક અને ભાખરી",
+                tag1: "હળવું શાક",
+                alt2: "ભીંડાનું શાક અને ફુલકા",
+                tag2: "ઝડપી સૂકું શાક"
+              },
+              time: {
+                best: "જૈન દાળ ઢોકળી",
+                why: "કોઈ કંદમૂળ વગર, ધીમેથી બનાવેલું પરિવારનું મનપસંદ ભોજન.",
+                alt1: "મગદાળના પૂડા અને કઢી",
+                tag1: "પૌષ્ટિક",
+                alt2: "પંચરત્ન દાળ અને જીરા ભાત",
+                tag2: "પાંચ દાળનું મિશ્રણ"
+              }
+            },
+            vegan: {
+              tired: {
+                best: "તેલમાં વઘારેલી મગની ખીચડી",
+                why: "દૂધ કે ઘી વગર, એક જ વાસણમાં બનતું હળવું ભોજન.",
+                alt1: "લેમન રાઈસ અને શીંગ",
+                tag1: "ઝટપટ તૈયાર",
+                alt2: "ટામેટાની દાળ અને ભાત",
+                tag2: "સાદું અને ગરમ"
+              },
+              normal: {
+                best: "દૂધી ચણાદાળ અને કોરી રોટલી",
+                why: "ઘી કે દહીં વગર રોજનું પૌષ્ટિક દાળ-શાક.",
+                alt1: "ભીંડાનું શાક અને બાજરાનો રોટલો",
+                tag1: "સૂકું શાક",
+                alt2: "ચણા મસાલા અને જીરા ભાત",
+                tag2: "ભરપેટ ભોજન"
+              },
+              time: {
+                best: "ઘી વગરની દાળ ઢોકળી",
+                why: "ડેરી વગર પણ ભરપૂર સ્વાદ અને ઘરગથ્થુ સંતોષ.",
+                alt1: "કોબી-વટાણાનું શાક અને રોટલી",
+                tag1: "તાજું શાક",
+                alt2: "તુવેર દાળ અને વેજ પુલાવ",
+                tag2: "રવિવારનું ખાસ"
+              }
+            }
+          }
+        };
+
+        var nodes = document.querySelectorAll("[data-i18n]");
+        var langButtons = document.querySelectorAll("[data-lang-btn]");
+        var moodButtons = document.querySelectorAll("[data-mood]");
+        var dietButtons = document.querySelectorAll("[data-diet]");
+        var brandLink = document.getElementById("brand-link");
+        var langGroup = document.getElementById("lang-group");
+        var footerNav = document.getElementById("footer-nav");
+        var essentials = document.getElementById("essentials");
+        var moodGroup = document.getElementById("mood-group");
+        var dietGroup = document.getElementById("diet-group");
+        var liveKitchenNote = document.getElementById("live-kitchen-note");
+        var suggestionBody = document.getElementById("suggestion-body");
+        var suggestionNote = document.getElementById("suggestion-note");
+        var bestDish = document.getElementById("best-dish");
+        var bestWhy = document.getElementById("best-why");
+        var alt1Dish = document.getElementById("alt1-dish");
+        var alt1Tag = document.getElementById("alt1-tag");
+        var alt2Dish = document.getElementById("alt2-dish");
+        var alt2Tag = document.getElementById("alt2-tag");
+        var copyBtn = document.getElementById("copy-email-btn");
+        var copyLabel = document.getElementById("copy-label");
+        var privacyDetails = document.getElementById("privacy-details");
+        var privacyFooterLink = document.getElementById("privacy-footer-link");
+        var heroEl = document.getElementById("hero");
+        var heroRings = document.querySelector(".hero-rings");
+        var scrollProgress = document.getElementById("scroll-progress");
+        var copyTimer = null;
+
+        function getKitchenGreeting(dict) {
+          var h = new Date().getHours();
+          if (h >= 5 && h < 12) return dict.mealMorning;
+          if (h >= 12 && h < 17) return dict.mealAfternoon;
+          return dict.mealEvening;
+        }
+
+        function renderSuggestion(animate) {
+          var dict = COPY[currentLang];
+          var data = MEALS[currentLang][currentDiet][currentMood];
+          var write = function () {
+            if (suggestionNote) {
+              suggestionNote.textContent = dict.examplePrefix + dict[DIET_LABEL_KEY[currentDiet]];
+            }
+            if (bestDish) bestDish.textContent = data.best;
+            if (bestWhy) bestWhy.textContent = data.why;
+            if (alt1Dish) alt1Dish.textContent = data.alt1;
+            if (alt1Tag) alt1Tag.textContent = data.tag1;
+            if (alt2Dish) alt2Dish.textContent = data.alt2;
+            if (alt2Tag) alt2Tag.textContent = data.tag2;
+            moodButtons.forEach(function (btn) {
+              btn.setAttribute("aria-pressed", btn.getAttribute("data-mood") === currentMood ? "true" : "false");
+            });
+            dietButtons.forEach(function (btn) {
+              btn.setAttribute("aria-pressed", btn.getAttribute("data-diet") === currentDiet ? "true" : "false");
+            });
+          };
+
+          if (animate && suggestionBody && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+            suggestionBody.classList.add("is-updating");
+            window.setTimeout(function () {
+              write();
+              suggestionBody.classList.remove("is-updating");
+            }, 130);
+          } else {
+            write();
+          }
+        }
+
+        function applyLanguage(lang, animate) {
+          currentLang = lang === "gu" ? "gu" : "en";
+          var dict = COPY[currentLang];
+
+          var write = function () {
+            document.documentElement.lang = currentLang;
+            document.title = dict.pageTitle;
+            if (brandLink) brandLink.setAttribute("aria-label", dict.ariaBrand);
+            if (langGroup) langGroup.setAttribute("aria-label", dict.ariaLang);
+            if (footerNav) footerNav.setAttribute("aria-label", dict.ariaFooterNav);
+            if (essentials) essentials.setAttribute("aria-label", dict.ariaEssentials);
+            if (moodGroup) moodGroup.setAttribute("aria-label", dict.ariaMood);
+            if (dietGroup) dietGroup.setAttribute("aria-label", dict.ariaDiet);
+            if (liveKitchenNote) liveKitchenNote.textContent = getKitchenGreeting(dict);
+            nodes.forEach(function (el) {
+              var key = el.getAttribute("data-i18n");
+              if (dict[key] !== undefined) {
+                el.textContent = dict[key];
+              }
+            });
+            langButtons.forEach(function (btn) {
+              btn.setAttribute("aria-pressed", btn.getAttribute("data-lang-btn") === currentLang ? "true" : "false");
+            });
+            renderSuggestion(false);
+          };
+
+          if (animate && !window.matchMedia("(prefers-reduced-motion: reduce)").matches) {
+            document.body.classList.add("is-switching");
+            window.setTimeout(function () {
+              write();
+              document.body.classList.remove("is-switching");
+            }, 100);
+          } else {
+            write();
+          }
+
+          try {
+            window.localStorage.setItem(STORAGE_KEY, currentLang);
+          } catch (e) {
+            // Storage may be unavailable
+          }
+        }
+
+        function getInitialLang() {
+          try {
+            var q = new URLSearchParams(window.location.search).get("lang");
+            if (q === "gu" || q === "en") return q;
+          } catch (e) {
+            // Ignore
+          }
+          try {
+            var saved = window.localStorage.getItem(STORAGE_KEY);
+            if (saved === "gu" || saved === "en") return saved;
+          } catch (e) {
+            // Ignore
+          }
+          return "en";
+        }
+
+        langButtons.forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var next = btn.getAttribute("data-lang-btn");
+            if (next !== currentLang) {
+              applyLanguage(next, true);
+            }
+          });
+        });
+
+        moodButtons.forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var nextMood = btn.getAttribute("data-mood");
+            if (nextMood !== currentMood) {
+              currentMood = nextMood;
+              renderSuggestion(true);
+            }
+          });
+        });
+
+        dietButtons.forEach(function (btn) {
+          btn.addEventListener("click", function () {
+            var nextDiet = btn.getAttribute("data-diet");
+            if (nextDiet !== currentDiet) {
+              currentDiet = nextDiet;
+              renderSuggestion(true);
+            }
+          });
+        });
+
+        if (copyBtn && copyLabel) {
+          copyBtn.addEventListener("click", function () {
+            var onDone = function () {
+              copyBtn.classList.add("is-copied");
+              copyLabel.textContent = COPY[currentLang].copiedBtn;
+              window.clearTimeout(copyTimer);
+              copyTimer = window.setTimeout(function () {
+                copyBtn.classList.remove("is-copied");
+                copyLabel.textContent = COPY[currentLang].copyBtn;
+              }, 2200);
+            };
+
+            if (navigator.clipboard && navigator.clipboard.writeText) {
+              navigator.clipboard.writeText(EMAIL).then(onDone).catch(onDone);
+            } else {
+              onDone();
+            }
+          });
+        }
+
+        if (privacyFooterLink && privacyDetails) {
+          privacyFooterLink.addEventListener("click", function () {
+            privacyDetails.open = true;
+          });
+        }
+
+        var reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+        /* Subtle pointer candlelight glow on desktop */
+        if (heroEl && window.matchMedia("(pointer: fine)").matches && !reducedMotion) {
+          heroEl.addEventListener("pointermove", function (e) {
+            var rect = heroEl.getBoundingClientRect();
+            var x = ((e.clientX - rect.left) / rect.width) * 100;
+            var y = ((e.clientY - rect.top) / rect.height) * 100;
+            heroEl.style.setProperty("--mx", x.toFixed(1) + "%");
+            heroEl.style.setProperty("--my", y.toFixed(1) + "%");
+          });
+        }
+
+        /* Compositor-only scroll progress bar + gentle hero ring parallax */
+        var ticking = false;
+        function updateScrollMotion() {
+          var y = window.scrollY || window.pageYOffset || 0;
+          var docH = document.documentElement.scrollHeight - window.innerHeight;
+          if (scrollProgress) {
+            var p = docH > 0 ? Math.min(1, Math.max(0, y / docH)) : 0;
+            scrollProgress.style.transform = "scaleX(" + p.toFixed(4) + ")";
+          }
+          if (heroRings && !reducedMotion && y < window.innerHeight * 1.3) {
+            heroRings.style.setProperty("--rings-y", (y * 0.14).toFixed(1) + "px");
+          }
+          ticking = false;
+        }
+
+        window.addEventListener(
+          "scroll",
+          function () {
+            if (!ticking) {
+              ticking = true;
+              window.requestAnimationFrame(updateScrollMotion);
+            }
+          },
+          { passive: true }
+        );
+        updateScrollMotion();
+
+        /* Calm scroll reveal with instant fallback */
+        var revealEls = document.querySelectorAll(".reveal");
+        if ("IntersectionObserver" in window && !reducedMotion) {
+          var io = new IntersectionObserver(
+            function (entries) {
+              entries.forEach(function (entry) {
+                if (entry.isIntersecting) {
+                  entry.target.classList.add("is-visible");
+                  io.unobserve(entry.target);
+                }
+              });
+            },
+            { threshold: 0.12, rootMargin: "0px 0px -20px 0px" }
+          );
+          revealEls.forEach(function (el) {
+            io.observe(el);
+          });
+        } else {
+          revealEls.forEach(function (el) {
+            el.classList.add("is-visible");
+          });
+        }
+
+        applyLanguage(getInitialLang(), false);
+      })();
+    </script>
+  </body>
+</html>
