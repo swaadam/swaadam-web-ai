@@ -1,0 +1,16 @@
+:root {
+  --swaadam-terracotta: #C2592B;
+  --swaadam-cardamom: #377355;
+  --swaadam-saffron: #E8A628;
+  --swaadam-cream: #FAF7F2;
+  --swaadam-surface: #FFFFFF;
+  --swaadam-border: #E7E0D3;
+  --swaadam-ink: #1F2933;
+  --swaadam-ink-muted: #52606D;
+
+  --swaadam-hl-bg: #FCF0D2;
+  --swaadam-hl-border: #F1D693;
+  --swaadam-hl-text: #8A5607;
+  --swaadam-ok-bg: #E4F0EA;
+  --swaadam-ok-text: #377355;
+}

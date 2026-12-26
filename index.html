@@ -16,12 +16,12 @@
     <meta property="og:type" content="website" />
     <meta property="og:url" content="https://swaadam.app" />
     <meta name="twitter:card" content="summary" />
-    <meta name="theme-color" content="#F4F0E8" />
+    <meta name="theme-color" content="#FAF7F2" />
     <link rel="canonical" href="https://swaadam.app" />
     <link
       rel="icon"
       type="image/svg+xml"
-      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='140 139 744 744'%3E%3Crect x='140' y='139' width='744' height='744' rx='160' fill='%23F4F0E8'/%3E%3Cg%3E%3Cpath fill='none' stroke='%23C2592B' stroke-width='34' stroke-linecap='round' d='M 364 470 C 304 452, 286 398, 306 346 C 320 310, 346 286, 332 252'/%3E%3Cg transform='translate(544, 434) rotate(15)'%3E%3Cpath fill='%232F6B4F' d='M -188 0 L 188 0 C 198 0, 204 -7, 204 -15 C 204 -24, 196 -30, 184 -30 L -184 -30 C -196 -30, -204 -24, -204 -15 C -204 -7, -198 0, -188 0 Z M -182 -26 C -160 -86, -88 -110, 0 -110 C 88 -110, 160 -86, 182 -26 Z M -36 -104 C -36 -134, -20 -150, 0 -150 C 20 -150, 36 -134, 36 -104 Z'/%3E%3C/g%3E%3Cpath fill='none' stroke='%23C2592B' stroke-width='34' stroke-linecap='round' d='M 286 562 C 196 540, 196 642, 306 644'/%3E%3Cpath fill='none' stroke='%23C2592B' stroke-width='34' stroke-linecap='round' d='M 738 562 C 828 540, 828 642, 718 644'/%3E%3Cpath fill='%23C2592B' d='M 284 526 L 740 526 C 749 526, 754 532, 754 542 C 754 554, 746 560, 740 570 C 728 686, 656 772, 568 782 C 530 786, 494 786, 456 782 C 368 772, 296 686, 284 570 C 278 560, 270 554, 270 542 C 270 532, 275 526, 284 526 Z'/%3E%3C/g%3E%3C/svg%3E"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64' width='64' height='64'%3E%3Crect width='64' height='64' rx='14' fill='%23FAF7F2'/%3E%3Cg transform='translate(32, 32) scale(0.082) translate(-512, -510)'%3E%3Cpath fill='none' stroke='%23C2592B' stroke-width='34' stroke-linecap='round' d='M 364 470 C 304 452, 286 398, 306 346 C 320 310, 346 286, 332 252'/%3E%3Cg transform='translate(544, 434) rotate(15)'%3E%3Cpath fill='%23377355' d='M -188 0 L 188 0 C 198 0, 204 -7, 204 -15 C 204 -24, 196 -30, 184 -30 L -184 -30 C -196 -30, -204 -24, -204 -15 C -204 -7, -198 0, -188 0 Z M -182 -26 C -160 -86, -88 -110, 0 -110 C 88 -110, 160 -86, 182 -26 Z M -36 -104 C -36 -134, -20 -150, 0 -150 C 20 -150, 36 -134, 36 -104 Z'/%3E%3C/g%3E%3Cpath fill='none' stroke='%23C2592B' stroke-width='34' stroke-linecap='round' d='M 286 562 C 196 540, 196 642, 306 644'/%3E%3Cpath fill='none' stroke='%23C2592B' stroke-width='34' stroke-linecap='round' d='M 738 562 C 828 540, 828 642, 718 644'/%3E%3Cpath fill='%23C2592B' d='M 284 526 L 740 526 C 749 526, 754 532, 754 542 C 754 554, 746 560, 740 570 C 728 686, 656 772, 568 782 C 530 786, 494 786, 456 782 C 368 772, 296 686, 284 570 C 278 560, 270 554, 270 542 C 270 532, 275 526, 284 526 Z'/%3E%3C/g%3E%3C/svg%3E"
     />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -31,21 +31,31 @@
     />
     <style>
       :root {
-        --bg: #f4f0e8;
-        --bg-elevated: #ece6db;
-        --ink: #121110;
-        --ink-muted: #59534c;
-        --ink-subtle: #6e675f;
-        --line: #d6cfc2;
-        --line-soft: #e3ddd1;
-        --dark-bg: #141311;
-        --dark-surface: #1d1b18;
-        --dark-ink: #f4f0e8;
-        --dark-muted: #b3aba0;
-        --dark-subtle: #8e867c;
-        --dark-line: #2d2a25;
-        --accent: #b84d20;
-        --accent-bright: #d96b38;
+        /* Swaadam Brand Kit Tokens */
+        --bg: #faf7f2;
+        --bg-elevated: #f2ece1;
+        --surface: #ffffff;
+        --ink: #1f2933;
+        --ink-muted: #52606d;
+        --ink-subtle: #647280;
+        --line: #d9d1c2;
+        --line-soft: #e7e0d3;
+        --dark-bg: #141a21;
+        --dark-surface: #1b232c;
+        --dark-ink: #faf7f2;
+        --dark-muted: #b8c0c8;
+        --dark-subtle: #8c97a4;
+        --dark-line: #28323d;
+        --accent: #c2592b;
+        --accent-bright: #e27c4c;
+        --cardamom: #377355;
+        --cardamom-bright: #6ab58e;
+        --saffron: #e8a628;
+        --hl-bg: #fcf0d2;
+        --hl-border: #f1d693;
+        --hl-text: #8a5607;
+        --ok-bg: #e4f0ea;
+        --ok-text: #377355;
         --mx: 50%;
         --my: 45%;
         --font-display: "Instrument Serif", "Lora", "Noto Sans Gujarati", "Shruti", Georgia, serif;
@@ -186,10 +196,10 @@
         position: sticky;
         top: 0;
         z-index: 40;
-        background: rgba(244, 240, 232, 0.97);
+        background: rgba(250, 247, 242, 0.97);
         backdrop-filter: blur(12px);
         -webkit-backdrop-filter: blur(12px);
-        border-bottom: 1px solid rgba(214, 207, 194, 0.78);
+        border-bottom: 1px solid rgba(231, 224, 211, 0.88);
       }
 
       .scroll-progress {
@@ -198,7 +208,7 @@
         right: 0;
         bottom: -1px;
         height: 2px;
-        background: var(--accent);
+        background: linear-gradient(90deg, var(--accent) 0%, var(--saffron) 100%);
         transform-origin: left center;
         transform: scaleX(0);
         pointer-events: none;
@@ -291,8 +301,8 @@
         z-index: 0;
         background: radial-gradient(
           520px circle at var(--mx) var(--my),
-          rgba(184, 77, 32, 0.085),
-          rgba(184, 77, 32, 0.025) 42%,
+          rgba(194, 89, 43, 0.085),
+          rgba(232, 166, 40, 0.035) 42%,
           transparent 72%
         );
       }
@@ -320,27 +330,27 @@
 
       .hero-ring-1 {
         width: clamp(320px, 40vw, 490px);
-        border: 1px solid rgba(18, 17, 16, 0.115);
+        border: 1px solid rgba(31, 41, 51, 0.11);
       }
 
       .hero-ring-2 {
         width: clamp(460px, 56vw, 680px);
-        border: 1px solid rgba(18, 17, 16, 0.085);
+        border: 1px solid rgba(31, 41, 51, 0.08);
       }
 
       .hero-ring-3 {
         width: clamp(600px, 72vw, 870px);
-        border: 1px solid rgba(18, 17, 16, 0.062);
+        border: 1px solid rgba(31, 41, 51, 0.058);
       }
 
       .hero-ring-4 {
         width: clamp(740px, 88vw, 1060px);
-        border: 1px solid rgba(18, 17, 16, 0.045);
+        border: 1px solid rgba(55, 115, 85, 0.07);
       }
 
       .hero-ring-accent {
         width: clamp(530px, 64vw, 775px);
-        border: 1px dashed rgba(184, 77, 32, 0.22);
+        border: 1px dashed rgba(194, 89, 43, 0.24);
         animation: ring-orbit 120s linear infinite;
       }
 
@@ -399,10 +409,23 @@
       }
 
       .kicker-gu {
+        display: inline-flex;
+        align-items: center;
+        gap: 8px;
         font-family: var(--font-gu);
         color: var(--accent);
         font-weight: 600;
         font-size: 1.02rem;
+      }
+
+      .kicker-gu::before {
+        content: "";
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--saffron);
+        box-shadow: 0 0 0 3px var(--hl-bg);
+        flex-shrink: 0;
       }
 
       html[lang="gu"] .kicker-gu {
@@ -552,8 +575,9 @@
       }
 
       .btn-copy.is-copied {
-        border-color: var(--accent);
-        color: var(--accent);
+        border-color: var(--ok-text);
+        color: var(--ok-text);
+        background: var(--ok-bg);
       }
 
       .btn-copy svg {
@@ -690,7 +714,7 @@
         right: 0;
         bottom: -1px;
         height: 2px;
-        background: var(--accent-bright);
+        background: var(--cardamom-bright);
         transform: scaleX(0);
         transform-origin: left center;
         transition: transform 240ms var(--ease);
@@ -732,7 +756,16 @@
         margin: 0 0 6px;
         font-size: 0.82rem;
         font-weight: 600;
-        color: var(--accent-bright);
+        color: var(--saffron);
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+
+      .best-label::before {
+        content: "★";
+        font-size: 0.78rem;
+        line-height: 1;
       }
 
       .best-dish {
@@ -825,6 +858,18 @@
 
       .pillar.is-visible::before {
         transform: scaleX(1);
+      }
+
+      .pillar:nth-child(1)::before {
+        background: var(--cardamom);
+      }
+
+      .pillar:nth-child(2)::before {
+        background: var(--accent);
+      }
+
+      .pillar:nth-child(3)::before {
+        background: var(--saffron);
       }
 
       .pillar-num {
@@ -1258,7 +1303,7 @@
               />
               <g transform="translate(544, 434) rotate(15)">
                 <path
-                  fill="#2F6B4F"
+                  fill="#377355"
                   d="M -188 0 L 188 0 C 198 0, 204 -7, 204 -15 C 204 -24, 196 -30, 184 -30 L -184 -30 C -196 -30, -204 -24, -204 -15 C -204 -7, -198 0, -188 0 Z M -182 -26 C -160 -86, -88 -110, 0 -110 C 88 -110, 160 -86, 182 -26 Z M -36 -104 C -36 -134, -20 -150, 0 -150 C 20 -150, 36 -134, 36 -104 Z"
                 />
               </g>
@@ -1405,7 +1450,7 @@
               <span class="lang-only-gu">૧ ઉત્તમ પસંદગી.<br />૨ સરળ વિકલ્પો.</span>
             </h2>
             <p class="dark-sub" data-i18n="darkSub">
-              Pick today's energy and Swaadam narrows dinner to three realistic choices—no pantry list, no fixed thali.
+              Switch dietary rule and today's energy to see how Swaadam narrows meals to three realistic choices—no pantry list, no fixed thali.
             </p>
 
             <div class="mood-selector" role="group" id="mood-group" aria-label="Today's mood">

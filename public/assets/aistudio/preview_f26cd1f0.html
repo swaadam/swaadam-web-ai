@@ -1,0 +1,311 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Swaadam — Final Brand Kit</title>
+  <style>
+    :root {
+      --primary: #C2592B;
+      --secondary: #377355;
+      --saffron: #E8A628;
+      --hl-bg: #FCF0D2;
+      --hl-border: #F1D693;
+      --hl-text: #8A5607;
+      --ok-bg: #E4F0EA;
+      --cream: #FAF7F2;
+      --ink: #1F2933;
+      --muted: #52606D;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 32px 20px 56px;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: #ECE7DD;
+      color: var(--ink);
+      line-height: 1.45;
+    }
+    .wrap { max-width: 1020px; margin: 0 auto; display: grid; gap: 22px; }
+    .card {
+      background: #FFF;
+      border-radius: 18px;
+      padding: 22px;
+      border: 1px solid #DDD5C7;
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 16px;
+    }
+    header svg { height: 42px; width: auto; }
+    .tagline { font-size: 1rem; font-weight: 700; color: var(--primary); }
+
+    h2 {
+      margin: 0 0 14px;
+      font-size: 0.88rem;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+      color: var(--muted);
+    }
+
+    .palette-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
+    .swatch { border-radius: 12px; overflow: hidden; border: 1px solid #E4DEC9; }
+    .swatch-top { height: 60px; }
+    .swatch-meta { padding: 10px 12px; font-size: 0.8rem; }
+    .swatch-meta strong { display: block; }
+    .swatch-meta code { font-size: 0.74rem; color: var(--muted); }
+
+    .two-col { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 20px; }
+    .stage {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 12px;
+      padding: 24px;
+      min-height: 200px;
+    }
+    .stage.dark { background: #141A21; }
+    .stage.checker {
+      background-color: #FFF;
+      background-image: linear-gradient(45deg, #EFECE6 25%, transparent 25%),
+        linear-gradient(-45deg, #EFECE6 25%, transparent 25%),
+        linear-gradient(45deg, transparent 75%, #EFECE6 75%),
+        linear-gradient(-45deg, transparent 75%, #EFECE6 75%);
+      background-size: 20px 20px;
+      background-position: 0 0, 0 10px, 10px -10px, -10px 0;
+      border: 1px solid #E4DEC9;
+    }
+    .icon-box { position: relative; width: 156px; height: 156px; }
+    .icon-box svg { width: 100%; height: 100%; border-radius: 12px; display: block; }
+    .safe-ring {
+      position: absolute;
+      inset: 17%;
+      border: 1.5px dashed rgba(55, 115, 85, 0.55);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .android-strip {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 28px;
+      padding: 22px 24px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, #E8DFD1 0%, #D9E4DC 100%);
+    }
+    .android-strip.dark-wp {
+      background: linear-gradient(135deg, #1A222B 0%, #26332D 100%);
+      color: var(--cream);
+    }
+    .app-tile { display: flex; flex-direction: column; align-items: center; gap: 5px; width: 66px; }
+    .mask-48 {
+      width: 48px;
+      height: 48px;
+      overflow: hidden;
+      background: var(--cream);
+      box-shadow: 0 3px 8px rgba(0,0,0,0.22);
+    }
+    .mask-48 svg { width: 48px; height: 48px; display: block; }
+    .circle { border-radius: 50%; }
+    .squircle { border-radius: 34% / 34%; }
+    .rounded { border-radius: 11px; }
+    .teardrop { border-radius: 50% 50% 10px 50%; }
+    .app-tile span { font-size: 11px; font-weight: 500; }
+
+    /* Final UI Mockup with Fix A */
+    .phone-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); gap: 20px; }
+    .phone {
+      background: var(--cream);
+      border: 5px solid var(--ink);
+      border-radius: 26px;
+      padding: 16px;
+    }
+    .phone-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 12px; }
+    .phone-top svg { height: 26px; width: auto; }
+    .pill {
+      font-size: 0.72rem;
+      font-weight: 700;
+      padding: 4px 10px;
+      border-radius: 999px;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+    }
+    .pill.hl { background: var(--hl-bg); color: var(--hl-text); border: 1px solid var(--hl-border); }
+    .pill.ok { background: var(--ok-bg); color: var(--secondary); }
+    .dot-hl { width: 7px; height: 7px; border-radius: 50%; background: var(--saffron); }
+    .banner {
+      background: var(--hl-bg);
+      border-left: 4px solid var(--saffron);
+      padding: 10px 12px;
+      border-radius: 10px;
+      font-size: 0.8rem;
+      margin-bottom: 12px;
+    }
+    .banner strong { color: var(--hl-text); }
+    .ui-card {
+      background: #FFF;
+      border: 1px solid #E7E0D3;
+      border-radius: 14px;
+      padding: 14px;
+      margin-bottom: 10px;
+    }
+    .ui-card:last-child { margin-bottom: 0; }
+    .tags { display: flex; gap: 6px; flex-wrap: wrap; margin-bottom: 8px; }
+    .title { font-weight: 700; font-size: 0.96rem; margin: 0 0 3px; }
+    .sub { font-size: 0.78rem; color: var(--muted); margin: 0 0 10px; }
+    .btn {
+      width: 100%;
+      border: none;
+      border-radius: 10px;
+      padding: 10px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      color: #FFF;
+    }
+    .btn.prim { background: var(--primary); }
+    .btn.sec { background: var(--secondary); }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <div class="card">
+      <header>
+        <svg viewBox="0 0 640 160">
+          <g transform="translate(91, 80) scale(0.23) translate(-512, -510)" id="logo-emblem">
+            <path fill="none" stroke="#C2592B" stroke-width="34" stroke-linecap="round" d="M 364 470 C 304 452, 286 398, 306 346 C 320 310, 346 286, 332 252"/>
+            <g transform="translate(544, 434) rotate(15)">
+              <path fill="#377355" d="M -188 0 L 188 0 C 198 0, 204 -7, 204 -15 C 204 -24, 196 -30, 184 -30 L -184 -30 C -196 -30, -204 -24, -204 -15 C -204 -7, -198 0, -188 0 Z M -182 -26 C -160 -86, -88 -110, 0 -110 C 88 -110, 160 -86, 182 -26 Z M -36 -104 C -36 -134, -20 -150, 0 -150 C 20 -150, 36 -134, 36 -104 Z"/>
+            </g>
+            <path fill="none" stroke="#C2592B" stroke-width="34" stroke-linecap="round" d="M 286 562 C 196 540, 196 642, 306 644"/>
+            <path fill="none" stroke="#C2592B" stroke-width="34" stroke-linecap="round" d="M 738 562 C 828 540, 828 642, 718 644"/>
+            <path fill="#C2592B" d="M 284 526 L 740 526 C 749 526, 754 532, 754 542 C 754 554, 746 560, 740 570 C 728 686, 656 772, 568 782 C 530 786, 494 786, 456 782 C 368 772, 296 686, 284 570 C 278 560, 270 554, 270 542 C 270 532, 275 526, 284 526 Z"/>
+          </g>
+          <g transform="translate(194, 25) scale(0.86)" fill="none" stroke="#1F2933" stroke-width="11" stroke-linecap="round" stroke-linejoin="round">
+            <path d="M 42 29 C 36 22, 30 20, 24 20 C 14 20, 7 27, 7 37 C 7 47, 15 53, 25 58 C 35 63, 44 69, 44 80 C 44 92, 35 100, 24 100 C 15 100, 9 95, 6 89"/>
+            <path d="M 66 44 L 78 100 L 92 52 L 106 100 L 118 44"/>
+            <path d="M 137 72 A 24 28 0 1 1 185 72 A 24 28 0 1 1 137 72 Z M 185 44 L 185 100"/>
+            <path d="M 207 72 A 24 28 0 1 1 255 72 A 24 28 0 1 1 207 72 Z M 255 44 L 255 100"/>
+            <path d="M 277 72 A 24 28 0 1 1 325 72 A 24 28 0 1 1 277 72 Z M 325 20 L 325 100"/>
+            <path d="M 348 72 A 24 28 0 1 1 396 72 A 24 28 0 1 1 348 72 Z M 396 44 L 396 100"/>
+            <path d="M 419 44 L 419 100 M 419 64 C 419 50, 427 44, 437 44 C 447 44, 455 50, 455 64 L 455 100 M 455 64 C 455 50, 463 44, 473 44 C 483 44, 491 50, 491 64 L 491 100"/>
+          </g>
+        </svg>
+        <div class="tagline">આજે શું બનાવીએ? · swaadam.app</div>
+      </header>
+    </div>
+
+    <div class="card">
+      <h2>Color Tokens</h2>
+      <div class="palette-row">
+        <div class="swatch"><div class="swatch-top" style="background:#C2592B"></div><div class="swatch-meta"><strong>Terracotta</strong><code>#C2592B · Primary 1</code></div></div>
+        <div class="swatch"><div class="swatch-top" style="background:#377355"></div><div class="swatch-meta"><strong>Cardamom Green</strong><code>#377355 · Primary 2</code></div></div>
+        <div class="swatch"><div class="swatch-top" style="background:#E8A628"></div><div class="swatch-meta"><strong>Saffron Marigold</strong><code>#E8A628 · Highlight</code></div></div>
+        <div class="swatch"><div class="swatch-top" style="background:#FCF0D2; border-bottom:1px solid #F1D693"></div><div class="swatch-meta"><strong>Saffron Tint</strong><code>#FCF0D2 · Pill Fill</code></div></div>
+        <div class="swatch"><div class="swatch-top" style="background:#FAF7F2; border-bottom:1px solid #E7E0D3"></div><div class="swatch-meta"><strong>Warm Cream</strong><code>#FAF7F2 · Canvas</code></div></div>
+        <div class="swatch"><div class="swatch-top" style="background:#1F2933"></div><div class="swatch-meta"><strong>Charcoal</strong><code>#1F2933 · Ink</code></div></div>
+      </div>
+    </div>
+
+    <div class="two-col">
+      <div class="card">
+        <h2>icon-mark.svg (66% Safe Zone)</h2>
+        <div class="stage dark">
+          <div class="icon-box">
+            <svg viewBox="0 0 1024 1024">
+              <rect width="1024" height="1024" fill="#FAF7F2"/>
+              <g id="emblem">
+                <path fill="none" stroke="#C2592B" stroke-width="34" stroke-linecap="round" d="M 364 470 C 304 452, 286 398, 306 346 C 320 310, 346 286, 332 252"/>
+                <g transform="translate(544, 434) rotate(15)">
+                  <path fill="#377355" d="M -188 0 L 188 0 C 198 0, 204 -7, 204 -15 C 204 -24, 196 -30, 184 -30 L -184 -30 C -196 -30, -204 -24, -204 -15 C -204 -7, -198 0, -188 0 Z M -182 -26 C -160 -86, -88 -110, 0 -110 C 88 -110, 160 -86, 182 -26 Z M -36 -104 C -36 -134, -20 -150, 0 -150 C 20 -150, 36 -134, 36 -104 Z"/>
+                </g>
+                <path fill="none" stroke="#C2592B" stroke-width="34" stroke-linecap="round" d="M 286 562 C 196 540, 196 642, 306 644"/>
+                <path fill="none" stroke="#C2592B" stroke-width="34" stroke-linecap="round" d="M 738 562 C 828 540, 828 642, 718 644"/>
+                <path fill="#C2592B" d="M 284 526 L 740 526 C 749 526, 754 532, 754 542 C 754 554, 746 560, 740 570 C 728 686, 656 772, 568 782 C 530 786, 494 786, 456 782 C 368 772, 296 686, 284 570 C 278 560, 270 554, 270 542 C 270 532, 275 526, 284 526 Z"/>
+              </g>
+            </svg>
+            <div class="safe-ring"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>adaptive-foreground.svg</h2>
+        <div class="stage checker">
+          <div class="icon-box">
+            <svg viewBox="0 0 1024 1024"><use href="#emblem"/></svg>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>48×48px Android Home-Screen Masks</h2>
+      <div style="display:grid; gap:12px;">
+        <div class="android-strip">
+          <div class="app-tile"><div class="mask-48 circle"><svg viewBox="0 0 1024 1024"><rect width="1024" height="1024" fill="#FAF7F2"/><use href="#emblem"/></svg></div><span>Circle</span></div>
+          <div class="app-tile"><div class="mask-48 squircle"><svg viewBox="0 0 1024 1024"><rect width="1024" height="1024" fill="#FAF7F2"/><use href="#emblem"/></svg></div><span>Squircle</span></div>
+          <div class="app-tile"><div class="mask-48 rounded"><svg viewBox="0 0 1024 1024"><rect width="1024" height="1024" fill="#FAF7F2"/><use href="#emblem"/></svg></div><span>Rounded</span></div>
+          <div class="app-tile"><div class="mask-48 teardrop"><svg viewBox="0 0 1024 1024"><rect width="1024" height="1024" fill="#FAF7F2"/><use href="#emblem"/></svg></div><span>Teardrop</span></div>
+        </div>
+        <div class="android-strip dark-wp">
+          <div class="app-tile"><div class="mask-48 circle"><svg viewBox="0 0 1024 1024"><rect width="1024" height="1024" fill="#FAF7F2"/><use href="#emblem"/></svg></div><span>Circle</span></div>
+          <div class="app-tile"><div class="mask-48 squircle"><svg viewBox="0 0 1024 1024"><rect width="1024" height="1024" fill="#FAF7F2"/><use href="#emblem"/></svg></div><span>Squircle</span></div>
+          <div class="app-tile"><div class="mask-48 rounded"><svg viewBox="0 0 1024 1024"><rect width="1024" height="1024" fill="#FAF7F2"/><use href="#emblem"/></svg></div><span>Rounded</span></div>
+          <div class="app-tile"><div class="mask-48 teardrop"><svg viewBox="0 0 1024 1024"><rect width="1024" height="1024" fill="#FAF7F2"/><use href="#emblem"/></svg></div><span>Teardrop</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h2>App UI System (Fix A Highlight Applied)</h2>
+      <div class="phone-grid">
+        <div class="phone">
+          <div class="phone-top">
+            <svg viewBox="0 0 640 160">
+              <g transform="translate(91, 80) scale(0.23) translate(-512, -510)"><use href="#emblem"/></g>
+              <g transform="translate(194, 25) scale(0.86)" fill="none" stroke="#1F2933" stroke-width="11" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M 42 29 C 36 22, 30 20, 24 20 C 14 20, 7 27, 7 37 C 7 47, 15 53, 25 58 C 35 63, 44 69, 44 80 C 44 92, 35 100, 24 100 C 15 100, 9 95, 6 89"/>
+                <path d="M 66 44 L 78 100 L 92 52 L 106 100 L 118 44"/>
+                <path d="M 137 72 A 24 28 0 1 1 185 72 A 24 28 0 1 1 137 72 Z M 185 44 L 185 100"/>
+                <path d="M 207 72 A 24 28 0 1 1 255 72 A 24 28 0 1 1 207 72 Z M 255 44 L 255 100"/>
+                <path d="M 277 72 A 24 28 0 1 1 325 72 A 24 28 0 1 1 277 72 Z M 325 20 L 325 100"/>
+                <path d="M 348 72 A 24 28 0 1 1 396 72 A 24 28 0 1 1 348 72 Z M 396 44 L 396 100"/>
+                <path d="M 419 44 L 419 100 M 419 64 C 419 50, 427 44, 437 44 C 447 44, 455 50, 455 64 L 455 100 M 455 64 C 455 50, 463 44, 473 44 C 483 44, 491 50, 491 64 L 491 100"/>
+              </g>
+            </svg>
+            <span class="pill hl"><span class="dot-hl"></span>12:40 Simmering</span>
+          </div>
+          <div class="banner"><strong>Use Soon:</strong> Methi &amp; Tomatoes (2 days left)</div>
+          <div class="ui-card">
+            <div class="tags">
+              <span class="pill hl">★ Today's Pick</span>
+              <span class="pill ok">All Ingredients Ready</span>
+            </div>
+            <p class="title">Kathiyawadi Sev Tameta + Bhakhri</p>
+            <p class="sub">આજે શું બનાવીએ? · Ready in 20 mins</p>
+            <button class="btn prim">Start Cooking</button>
+          </div>
+        </div>
+
+        <div class="phone">
+          <div class="phone-top">
+            <strong style="font-size:0.95rem;">Pantry Check</strong>
+            <span class="pill hl"><span class="dot-hl"></span>3 Highlighted</span>
+          </div>
+          <div class="ui-card">
+            <div class="tags"><span class="pill ok">In Stock</span></div>
+            <p class="title">Besan, Cumin &amp; Curry Leaves</p>
+            <p class="sub">Enough for Gujarati Kadhi tonight</p>
+            <button class="btn sec">Mark Added to Plan</button>
+          </div>
+          <div class="banner" style="margin-bottom:0;"><strong>Tip:</strong> Soak Tuvar Dal 30m before dinner</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</body>
+</html>

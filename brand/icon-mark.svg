@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024" role="img" aria-label="Swaadam app icon">
+  <rect width="1024" height="1024" fill="#FAF7F2"/>
+  <g>
+    <path fill="none" stroke="#C2592B" stroke-width="34" stroke-linecap="round" d="M 364 470 C 304 452, 286 398, 306 346 C 320 310, 346 286, 332 252"/>
+    <g transform="translate(544, 434) rotate(15)">
+      <path fill="#377355" d="M -188 0 L 188 0 C 198 0, 204 -7, 204 -15 C 204 -24, 196 -30, 184 -30 L -184 -30 C -196 -30, -204 -24, -204 -15 C -204 -7, -198 0, -188 0 Z M -182 -26 C -160 -86, -88 -110, 0 -110 C 88 -110, 160 -86, 182 -26 Z M -36 -104 C -36 -134, -20 -150, 0 -150 C 20 -150, 36 -134, 36 -104 Z"/>
+    </g>
+    <path fill="none" stroke="#C2592B" stroke-width="34" stroke-linecap="round" d="M 286 562 C 196 540, 196 642, 306 644"/>
+    <path fill="none" stroke="#C2592B" stroke-width="34" stroke-linecap="round" d="M 738 562 C 828 540, 828 642, 718 644"/>
+    <path fill="#C2592B" d="M 284 526 L 740 526 C 749 526, 754 532, 754 542 C 754 554, 746 560, 740 570 C 728 686, 656 772, 568 782 C 530 786, 494 786, 456 782 C 368 772, 296 686, 284 570 C 278 560, 270 554, 270 542 C 270 532, 275 526, 284 526 Z"/>
+  </g>
+</svg>
