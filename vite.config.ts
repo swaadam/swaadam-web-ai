@@ -27,6 +27,33 @@ export default defineConfig(() => {
           }
         },
       },
+      {
+        name: 'copy-static-site-pages',
+        apply: 'build',
+        closeBundle(error?: Error): void {
+          if (error) {
+            return;
+          }
+          const distDir = path.resolve(__dirname, 'dist');
+          if (!fs.existsSync(distDir)) {
+            return;
+          }
+          const files = [
+            'privacy.html',
+            'delete-account.html',
+            'styles.css',
+            'common.js',
+            'favicon.svg',
+            'CNAME',
+          ];
+          for (const file of files) {
+            const srcFile = path.resolve(__dirname, file);
+            if (fs.existsSync(srcFile)) {
+              fs.copyFileSync(srcFile, path.resolve(distDir, file));
+            }
+          }
+        },
+      },
     ],
     // Pre-bundle pre-installed React hook libraries at boot so lazy discovery
     // with HMR disabled cannot split React across mismatched .vite/deps hashes.

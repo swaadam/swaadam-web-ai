@@ -28,6 +28,10 @@ jobs:
         run: |
           mkdir -p _site
           cp index.html _site/index.html
+          cp privacy.html _site/privacy.html
+          cp delete-account.html _site/delete-account.html
+          cp styles.css _site/styles.css
+          cp common.js _site/common.js
           cp favicon.svg _site/favicon.svg
           cp CNAME _site/CNAME
           touch _site/.nojekyll
